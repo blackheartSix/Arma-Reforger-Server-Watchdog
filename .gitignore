@@ -1,0 +1,25 @@
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# PowerShell temporary files
+*.ps1~
+*.tmp
+
+# Log files
+*.log
+*.log.*
+
+# Runtime player history
+ArmaPlayerHistory.log
+
+# Backup files
+*.bak
+*.old
+*.backup
+
+# Editor files
+.vscode/
+.idea/
