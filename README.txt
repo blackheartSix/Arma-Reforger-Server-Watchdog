@@ -1,33 +1,25 @@
-ARMA REFORGER WATCHDOG Installation and Configuration Guide Created by
-Blackheart_Six
-
+ARMA REFORGER WATCHDOG Installation and Configuration Guide Created by Blackheart_Six
 ============================================================ 
-1. PACKAGE CONTENTS ============================================================
-
+1. PACKAGE CONTENTS 
+============================================================
 This package contains:
-
 -   ARServerWatchdog.bat Starts, updates, and monitors the Arma Reforger
     dedicated server.
-
 -   ArmaReforgerPlayerMonitor.ps1 Monitors the server log for player
     connections and disconnections and records player history.
-
 -   SendDiscord.ps1 Sends watchdog and player-monitor notifications to
     Discord.
-
 -   README.txt This installation and configuration guide.
 
 ============================================================ 
 2. REQUIREMENTS
 ============================================================
-
 -   A Windows computer running an Arma Reforger dedicated server.
 -   SteamCMD installed on the computer.
 -   Windows PowerShell.
 -   A Discord server and a Discord webhook if you want notifications.
 
-This package is intended for Arma Reforger. It does not include Ground
-Branch monitoring or hardware monitoring.
+This package is intended for Arma Reforger. 
 
 ============================================================ 
 3. INSTALL THE FILES 
@@ -35,11 +27,13 @@ Branch monitoring or hardware monitoring.
 
 1.  Create a folder to hold the watchdog files. For example:
 
-    C:
+    C:\MyWatchDogFiles
 
 2.  Copy all three script files into that folder:
 
-    ARServerWatchdog.bat ArmaReforgerPlayerMonitor.ps1 SendDiscord.ps1
+    ARServerWatchdog.bat 
+    ArmaReforgerPlayerMonitor.ps1 
+    SendDiscord.ps1
 
 3.  Keep the three files together in the same folder. The scripts
     reference one another using their shared folder location.
