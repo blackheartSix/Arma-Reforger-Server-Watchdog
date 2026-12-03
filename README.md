@@ -2,7 +2,7 @@
 
 **Windows watchdog and player monitoring for Arma Reforger dedicated servers**
 
-Created by **Blackheart_Six and ChatGPT AI**
+Created by **Blackheart_Six and assisted by ChatGPT AI**
 
 ---
 
@@ -220,4 +220,4 @@ Treat this file as private server-administration data.
 
 ---
 
-**Created by Blackheart_Six and ChatGPT AI**
+Created by **Blackheart_Six and assisted by ChatGPT AI**
