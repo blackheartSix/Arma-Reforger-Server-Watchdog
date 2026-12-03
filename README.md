@@ -2,7 +2,7 @@
 
 **Windows watchdog and player monitoring for Arma Reforger dedicated servers**
 
-Created by **Blackheart_Six** with assistance from ChatGPT
+Created by **Blackheart_Six and ChatGPT AI**
 
 ---
 
@@ -10,7 +10,7 @@ Created by **Blackheart_Six** with assistance from ChatGPT
 
 The Arma Reforger Watchdog is a Windows-based utility designed to start, update, and monitor an Arma Reforger dedicated server.
 
-It also monitors player connections and disconnections, records player history, and can send server and player notifications to Discord.
+It also monitors player connections and disconnections, records player history, and sends server and player notifications to Discord.
 
 This package is intended for Arma Reforger. It does not include Ground Branch monitoring or hardware monitoring.
 
@@ -18,28 +18,28 @@ This package is intended for Arma Reforger. It does not include Ground Branch mo
 
 This package contains three script files:
 
-| File                            | Description                                                               |
-| ------------------------------- | ------------------------------------------------------------------------- |
-| `ARServerWatchdog.bat`          | Starts, updates, and monitors the Arma Reforger dedicated server          |
+| File | Description |
+|---|---|
+| `ARServerWatchdog.bat` | Starts, updates, and monitors the Arma Reforger dedicated server |
 | `ArmaReforgerPlayerMonitor.ps1` | Monitors player connections and disconnections and records player history |
-| `SendDiscord.ps1`               | Sends watchdog and player-monitor notifications to Discord                |
+| `SendDiscord.ps1` | Sends watchdog and player-monitor notifications to Discord |
 
 ## 3. Requirements
 
-- A Windows computer running an Arma Reforger dedicated server
+- Windows computer running an Arma Reforger dedicated server
 - SteamCMD installed on the computer
 - Windows PowerShell
-- A Discord server and Discord webhook (optional)
+- Discord server and Discord webhook (optional)
 
 ## 4. Installation
 
-1. Create a folder to hold the watchdog files. For example:
+1. Download or clone this repository.
+2. Create a folder to hold the watchdog files. For example:
 
    `C:\ServerWatchDogs`
 
-2. Copy all three script files into that folder.
-
-3. Keep all three files together in the same folder. The scripts reference one another using their shared folder location.
+3. Copy all three script files into that folder.
+4. Keep all three files together in the same folder.
 
 **Important:** The folder shown above is an example, not a required installation location. You can use another location as long as all three files remain together.
 
@@ -53,16 +53,14 @@ The paths included in the supplied script are the paths used by the original aut
 
 Configure these values for your computer:
 
-| Setting        | Description                                                      |
-| -------------- | ---------------------------------------------------------------- |
-| `SERVER_DIR`   | Directory where your Arma Reforger dedicated server is installed |
-| `STEAMCMD_DIR` | Directory containing `steamcmd.exe`                              |
-| `SERVER_EXE`   | Server executable name, normally `ArmaReforgerServer.exe`        |
-| `CONFIG`       | Full path to your server `config.json` file                      |
-| `ADDON_DIR`    | Directory used for downloaded or installed server addons         |
-| `PROFILE`      | Directory used for the server profile                            |
-
-Do not change paths simply to match examples in this guide. Use the actual paths on your own computer.
+| Setting | Description |
+|---|---|
+| `SERVER_DIR` | Directory where your Arma Reforger dedicated server is installed |
+| `STEAMCMD_DIR` | Directory containing `steamcmd.exe` |
+| `SERVER_EXE` | Server executable name, normally `ArmaReforgerServer.exe` |
+| `CONFIG` | Full path to your server `config.json` file |
+| `ADDON_DIR` | Directory used for downloaded or installed server addons |
+| `PROFILE` | Directory used for the server profile |
 
 The supplied watchdog uses:
 
@@ -85,8 +83,6 @@ $LogRoot = "C:\ArmaReforgerServer\logs"
 
 Change this value to the logs directory used by your server.
 
-For example, if your server is installed in a different location, the logs path will need to be updated accordingly.
-
 The monitor also has a player limit setting:
 
 ```powershell
@@ -101,9 +97,25 @@ The monitor reads the server's `console.log` from the newest `logs_*` directory.
 
 Discord notifications are optional.
 
-Each server administrator must create their own Discord webhook. Do not use or share another person's webhook URL.
+Each server administrator must create their own Discord webhook.
 
-The scripts read the webhook from a Windows user environment variable named:
+### 1. Create a Discord webhook
+
+1. Open your Discord server.
+2. Navigate to the text channel where you want notifications to appear.
+3. Open the channel's **Edit Channel** settings.
+4. Select **Integrations**.
+5. Select **Webhooks**.
+6. Click **New Webhook**.
+7. Give the webhook a name, such as `Arma Reforger Watchdog`.
+8. Confirm that it is assigned to the correct notification channel.
+9. Click **Copy Webhook URL**.
+
+Keep this URL private. Do not share it or publish it on GitHub.
+
+### 2. Configure the Windows environment variable
+
+The scripts read the webhook from a Windows User environment variable named:
 
 `DISCORD_WEBHOOK_URL`
 
@@ -123,24 +135,24 @@ Remove-Variable Webhook
 
 Run the watchdog under the same Windows user account where the environment variable was created.
 
-**Keep your webhook URL private.** Anyone with access to it may be able to post messages to the associated Discord channel.
+**Important:** Anyone with access to your webhook URL may be able to post messages to your Discord channel.
 
 If you do not configure a webhook, Discord notifications will not work. The watchdog and player monitor can still be used without Discord notifications.
 
 ## 8. Starting the Watchdog
 
-Double-click:
+Run:
 
 `ARServerWatchdog.bat`
 
 The watchdog will:
 
-- Start the player monitor.
-- Check for and install server updates using SteamCMD.
-- Start the Arma Reforger dedicated server.
-- Monitor the server process.
-- Attempt recovery if the server stops unexpectedly.
-- Send Discord notifications when a webhook is configured.
+1. Start the player monitor.
+2. Check for and install server updates using SteamCMD.
+3. Start the Arma Reforger dedicated server.
+4. Monitor the server process.
+5. Attempt recovery if the server stops unexpectedly.
+6. Send Discord notifications when a webhook is configured.
 
 Do not start multiple copies of the player monitor manually. The watchdog starts the monitor for you.
 
@@ -173,37 +185,39 @@ Treat this file as private server-administration data.
 
 ## 10. Troubleshooting
 
-**Watchdog cannot find the server**
+### Watchdog cannot find the server
 
 - Check `SERVER_DIR` and `SERVER_EXE` in `ARServerWatchdog.bat`.
 - Confirm the server executable exists at the configured location.
 
-**SteamCMD update fails**
+### SteamCMD update fails
 
 - Check `STEAMCMD_DIR`.
 - Confirm `steamcmd.exe` exists in that directory.
 - Confirm the server computer has internet access.
 
-**Player monitor does not detect players**
+### Player monitor does not detect players
 
 - Check `$LogRoot` in `ArmaReforgerPlayerMonitor.ps1`.
 - Confirm the path points to your server's logs directory.
 - Confirm the server is writing `console.log` files.
 
-**Discord notifications fail**
+### Discord notifications fail
 
 - Confirm `DISCORD_WEBHOOK_URL` is set for the Windows user running the watchdog.
 - Confirm the webhook URL is valid.
+- Confirm the webhook is assigned to the correct Discord channel.
 - Restart the watchdog after setting or changing the variable.
 
 ## 11. Important Notes
 
 - The supplied paths are from the original author's computer. They must be changed to match your own installation.
 - Keep the three script files together in one folder.
+- Each administrator must use their own Discord webhook.
 - Do not share your Discord webhook URL.
 - Do not publish live server logs, player history, or private configuration files.
 - Test the watchdog in your own server environment before relying on it for unattended operation.
 
 ---
 
-**Created by Blackheart_Six**
+**Created by Blackheart_Six and ChatGPT AI**
