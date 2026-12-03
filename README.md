@@ -2,7 +2,7 @@
 
 **Windows watchdog and player monitoring for Arma Reforger dedicated servers**
 
-Created by **Blackheart_Six**
+Created by **Blackheart_Six** with assistance from ChatGPT
 
 ---
 
