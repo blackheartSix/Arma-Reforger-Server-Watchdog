@@ -40,7 +40,7 @@ echo.
 
 call :LOG Watchdog initialized.
 
-call :NOTIFY "WATCHDOG STARTED" "Arma Reforger watchdog is now monitoring the server." green
+call :NOTIFY "ARMA REFORGER SERVER WATCHDOG STARTED" "Arma Reforger Server watchdog is now monitoring the server." green
 :: START PLAYER MONITOR
 
 start "ARMA PLAYER MONITOR" powershell.exe -NoProfile -ExecutionPolicy Bypass -File "%~dp0ArmaReforgerPlayerMonitor.ps1"
@@ -85,7 +85,7 @@ echo.
 
 call :LOG Arma Reforger server is online.
 
-call :NOTIFY "SERVER ONLINE" "Arma Reforger server is running." green
+call :NOTIFY "ARMA REFORGER SERVER ONLINE" "Arma Reforger server is running." green
 
 
 :SERVERWAIT
@@ -164,7 +164,7 @@ call :LOG SteamCMD update completed successfully.
 
 if "%UPDATE_ALERT_SENT%"=="1" goto UPDATERECOVERED
 
-call :NOTIFY "UPDATE COMPLETE" "SteamCMD update completed successfully. Preparing server startup." green
+call :NOTIFY "ARMA REFORGER SERVER UPDATE COMPLETE" "SteamCMD update completed successfully for Arma Reforger Server, preparing server startup." green
 
 goto STARTSERVER
 
@@ -192,7 +192,7 @@ if "%UPDATE_ALERT_SENT%"=="1" goto UPDATERETRY
 
 set "UPDATE_ALERT_SENT=1"
 
-call :NOTIFY "UPDATE FAILED" "SteamCMD update failed. Server startup aborted. Retrying in 60 seconds." red
+call :NOTIFY "ARMA REFORGER SERVER UPDATE FAILED" "SteamCMD update failed for Arma Reforger Server, startup aborted. Retrying in 60 seconds." red
 
 
 :UPDATERETRY
@@ -212,7 +212,7 @@ set "UPDATE_ALERT_SENT=0"
 
 call :LOG SteamCMD update recovered successfully.
 
-call :NOTIFY "UPDATE RECOVERED" "SteamCMD update succeeded after a previous failure. Server startup proceeding." green
+call :NOTIFY "UPDATE RECOVERED" "SteamCMD update succeeded after a previous failure. Arma Reforger Server startup proceeding." green
 
 goto STARTSERVER
 
@@ -275,7 +275,7 @@ goto CHECKSERVER
 
 call :LOG Server launch failed.
 
-call :NOTIFY "STARTUP FAILED" "Arma Reforger server failed to appear after launch. Retrying in 60 seconds." red
+call :NOTIFY "ARMA REFORGER STARTUP FAILED" "Arma Reforger server failed to appear after launch. Retrying in 60 seconds." red
 
 echo.
 echo Server failed to start.
